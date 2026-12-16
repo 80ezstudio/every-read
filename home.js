@@ -50,6 +50,50 @@ if (chooser.showModal) {
   });
 }
 
+// Animate only real details elements. Animating a browser's internal
+// disclosure boxes during fragment navigation can interrupt the first click.
+const folding = new Map();
+const compact = matchMedia('(max-width: 700px)');
+function clearFolds() {
+  for (const animation of folding.values()) animation.cancel();
+  folding.clear();
+}
+motion.addEventListener?.('change', clearFolds);
+compact.addEventListener?.('change', clearFolds);
+
+function changePanels(items, update) {
+  if (!items.length || !motion.matches || !items[0].animate) return update();
+  const from = items.map(item => item.getBoundingClientRect().height);
+  for (const item of items) {
+    folding.get(item)?.cancel();
+    folding.delete(item);
+  }
+  update();
+  const to = items.map(item => item.getBoundingClientRect().height);
+  items.forEach((item,i) => {
+    if (Math.abs(to[i] - from[i]) < 1) return;
+    const fold = item.animate([
+      {height:from[i]+'px',overflow:'hidden'},
+      {height:to[i]+'px',overflow:'hidden'}
+    ], {duration:390, easing:'cubic-bezier(.32,.04,.2,1)'});
+    folding.set(item, fold);
+    fold.onfinish = () => {
+      if (folding.get(item) === fold) folding.delete(item);
+    };
+    if (item.open) animate(item.querySelector('p'), [
+      {opacity:0, transform:'translateY(6px)'},
+      {opacity:1, transform:'none'}
+    ], 425);
+  });
+}
+for (const item of all('.questions details')) {
+  item.querySelector('summary').addEventListener('click', event => {
+    if (!motion.matches) return;
+    event.preventDefault();
+    changePanels([item], () => { item.open = !item.open; });
+  });
+}
+
 const chapters = all('.chapter-list details');
 const tour = select('.tour');
 const device = select('.tour-phone');
@@ -134,7 +178,9 @@ async function showChapter(index) {
   const ticket = ++request;
   direction = index >= current ? 1 : -1; // Determine direction before wrapping.
   current = (index + chapters.length) % chapters.length;
-  chapters.forEach((item, i) => { item.open = i === current; });
+  const setChapter = () => chapters.forEach((item, i) => { item.open = i === current; });
+  if (compact.matches || chapters[current].open) setChapter();
+  else changePanels(chapters, setChapter);
   counter.textContent = (current + 1) + ' of ' + chapters.length;
   destination = screen;
   display.setAttribute('aria-busy', 'true');

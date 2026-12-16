@@ -321,26 +321,19 @@ footer{background:var(--deep);color:#d1e0db;font-size:15px}
 .tour-display .retry{position:absolute;inset:0;z-index:2;background:var(--night);color:var(--cream);padding:14%;font-size:16px;text-decoration:underline;text-underline-offset:.2em}
 .tour-display .retry:focus-visible{outline-offset:-12px;outline-color:var(--gold)}
 .tour.ready{overflow-anchor:none}
+.chapter-list summary:focus-visible,.questions summary:focus-visible{outline-offset:-3px}
+
 @media(min-width:701px) and (prefers-reduced-motion:no-preference){
   .tour.ready summary{transition:color .22s}
   .tour.ready summary::after{transition:transform .36s cubic-bezier(.38,.04,.22,1)}
   .tour.ready details[open] summary::after{transform:rotate(180deg)}
-  @supports selector(details::details-content) {
-    .tour.ready details::details-content{
-      display:grid;grid-template-rows:0fr;opacity:0;
-      transition:grid-template-rows .42s cubic-bezier(.38,.04,.22,1),opacity .16s,content-visibility .42s;
-      transition-behavior:allow-discrete;
-    }
-    .tour.ready details[open]::details-content{grid-template-rows:1fr;opacity:1;transition-delay:0s,.12s,0s}
-    .tour.ready details p{min-height:0;overflow:hidden;margin-block:0}
-    .tour.ready details p::after{content:"";display:block;height:19px}
-  }
 }
 /* Size the caption row to the longest chapter to keep the controls stationary. */
 @media(max-width:700px){
   .tour.ready .chapter-list{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
   .tour.ready .chapter-list details{grid-area:1/1;width:100%;transition:opacity .23s .12s,visibility .23s .12s}
   .tour.ready .chapter-list details:not([open]){display:block;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .13s,visibility .13s}
+  /* Keep the caption row tall enough while a different chapter is selected. */
   .tour.ready details::details-content{content-visibility:visible}
 }
 
@@ -355,14 +348,8 @@ footer{background:var(--deep);color:#d1e0db;font-size:15px}
   @keyframes place-print{from{opacity:.45;transform:translateY(22px) rotate(-1.6deg)}}
   @keyframes margin-rule{from{transform:scaleY(0)}}
   @keyframes place-tab{from{opacity:0;transform:translateY(-12px) rotate(-16deg)}}
-  @supports selector(details::details-content){
-    .questions details::details-content{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .38s cubic-bezier(.32,.02,.2,1),opacity .22s,content-visibility .38s;transition-behavior:allow-discrete}
-    .questions details[open]::details-content{grid-template-rows:1fr;opacity:1}
-    .questions details p{min-height:0;overflow:hidden;margin-block:0}
-    .questions details p::after{content:"";display:block;height:22px}
-    .questions summary::after{transition:transform .33s}
-    .questions details[open] summary::after{transform:rotate(180deg)}
-  }
+  .questions summary::after{transition:transform .33s}
+  .questions details[open] summary::after{transform:rotate(180deg)}
 }
 /* Leave room for both codes, both badges and the close button when rotated. */
 @media(max-height:545px) and (min-width:535px) {
