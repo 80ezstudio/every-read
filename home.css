@@ -63,7 +63,7 @@ h1 em{font-weight:470;letter-spacing:-.012em;color:var(--gold)}
 .screen{position:absolute;left:6.09%;top:2.31%;width:87.82%;height:auto;border-radius:16% / 7.7%}
 .main-phone{width:28.9vw;margin:auto;filter:drop-shadow(0 1.2vw 1.4vw #0007)}
 .main-phone .screen{top:2.6%;border-radius:16% / 8%;background:#172b37;padding-top:1.5vw}
-.phone-stores,.tap-hint{display:none}
+.phone-stores,.tap-hint,.qr-toggle{display:none}
 @media (prefers-reduced-motion:no-preference) {
   html{scroll-behavior:smooth}
   .main-phone{animation:rise .95s cubic-bezier(.17,.83,.24,1) both}
@@ -143,8 +143,8 @@ dialog{width:min(648px,94%);border:1px solid #486365;border-radius:22px;padding:
 dialog h2{font-size:clamp(36px,4.1vw,56px)}
 dialog::backdrop{background:#001016c9;backdrop-filter:blur(6px)}
 dialog form{position:absolute;right:12px;top:12px}
-dialog button,.menu{width:44px;height:44px;align-items:center;justify-content:center}
-dialog button{display:flex}
+dialog form button,.menu{width:44px;height:44px;align-items:center;justify-content:center}
+dialog form button{display:flex}
 dialog .download-mark{width:34px;margin-bottom:18px}
 dialog .stores{gap:46px}
 html:has(dialog[open]){overflow:hidden}
@@ -246,6 +246,11 @@ footer{background:var(--deep);color:#d1e0db;font-size:15px}
   .stores,dialog .stores{gap:4vw;margin-top:25px}
   .stores a{font-size:16px;gap:12px}
   .qr,.scan-hint{display:none}
+  .qr-toggle{display:inline-block;white-space:nowrap;font-size:15px;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--gold)}
+  .show-codes .qr{display:block;width:clamp(110px,35vw,160px)}
+  .show-codes .scan-hint{display:block;font-size:16px;text-wrap:balance}
+  .show-codes .tap-hint{display:none}
+  .store-content .qr-toggle:not([hidden])+.note{margin-top:10px}
   .tap-hint{display:block;font-size:16px;text-wrap:balance}
   dialog{padding-inline:6px}
   .store-content .note{font-size:13px;max-width:34ch;margin-inline:auto}
@@ -266,6 +271,12 @@ footer{background:var(--deep);color:#d1e0db;font-size:15px}
   .stores,dialog .stores,.phone-stores{flex-direction:column;gap:20px}
   .foot-main{display:block}
   .foot-main>div{margin-bottom:26px}
+}
+@media(max-width:700px) and (max-height:740px){
+  dialog{padding:38px 4px 22px}
+  dialog .download-mark{margin-bottom:10px;width:26px}
+  dialog .stores{margin:16px auto 8px}
+  dialog .store-content>p{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
