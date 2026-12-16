@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -13,7 +13,7 @@ const pages = [
   'book-club-questions.html', 'help.html',
 ];
 const assets = [
-  'home.css', 'styles.css', 'every-read-icon.webp', 'app-home.webp',
+  'home.css', 'home.js', 'type.css', 'clean-url.js', 'styles.css', 'every-read-icon.webp', 'app-home.webp',
   'app-details.webp', 'app-notes.webp', 'app-goals.webp', '_headers', '_redirects',
 ];
 // Apple generated the public provider token in App Store Connect. Campaigns
@@ -35,12 +35,23 @@ function normaliseUrls(text) {
     text = text.replaceAll(`href="${file}"`, `href="${url}"`);
     text = text.replaceAll(`href="${file}#`, `href="${url}#`);
   }
-  return text;
+  return text.replace('</head>', '<script src="/clean-url.js"></script>\n</head>');
+}
+
+// Provide the same direct, untagged QR destinations on reading guides.
+// Keep the original campaign URLs on the download links themselves.
+function addGuideCodes(html) {
+  return html.replace(/<section class="downloads shell"[\s\S]*?<\/section>/, section =>
+    section.replace('<div class="badges">', '<p class="scan">Scan with your phone or choose your app store.</p><div class="badges">')
+      .replace('<img src="media/app-store.svg"', '<img class="code" src="media/ios-qr.png" width="444" height="444" loading="lazy" alt="iPhone QR code"><img src="media/app-store.svg"')
+      .replace('<img class="google"', '<img class="code" src="media/android-qr.png" width="540" height="540" loading="lazy" alt="Android QR code"><img class="google"'));
+
 }
 
 await mkdir(output, { recursive: true });
 for (const file of pages) {
-  const html = normaliseUrls(await readFile(path.join(root, file), 'utf8'));
+  const source = normaliseUrls(await readFile(path.join(root, file), 'utf8'));
+  const html = file === 'index.html' ? source : addGuideCodes(source);
   const expected = `${canonical}${pagePath(file)}`;
   if (!html.includes(`rel="canonical" href="${expected}"`)) {
     throw new Error(`Canonical URL mismatch: ${file}`);
@@ -93,8 +104,9 @@ for (const { page, resource, source, medium } of resourceCampaigns) {
   }
   await writeFile(path.join(output, `${page}.html`), html);
 }
+await cp(path.join(root, 'media'), path.join(output, 'media'), { recursive: true });
 for (const file of assets) await copyFile(path.join(root, file), path.join(output, file));
-await copyFile(path.join(root, '404.html'), path.join(output, '404.html'));
+await writeFile(path.join(output, '404.html'), normaliseUrls(await readFile(path.join(root, '404.html'), 'utf8')));
 const sitemap = normaliseUrls(await readFile(path.join(root, 'sitemap.xml'), 'utf8'));
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 const expectedUrls = pages.map(file => `${canonical}${pagePath(file)}`);
@@ -107,4 +119,4 @@ if (!robots.includes(`Sitemap: ${canonical}/sitemap.xml`) || /Disallow:\s*\//i.t
   throw new Error('Robots file is not aligned with the canonical sitemap');
 }
 await writeFile(path.join(output, 'robots.txt'), robots);
-console.log(`Validated and built ${pages.length} canonical pages, ${resourceCampaigns.length} tagged resource pages, sitemap, robots, 404 and ${assets.length} public assets.`);
+console.log(`Validated and built ${pages.length} canonical pages, ${resourceCampaigns.length} tagged resource pages, sitemap, robots, 404 and the website assets.`);

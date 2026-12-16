@@ -46,3 +46,11 @@ The three share pages are not indexed; the original resources remain canonical.
 There are no new cookies, tracking scripts or app permissions. Apple campaign
 reporting can suppress small counts, and store listing clicks are not verified
 downloads or new paid subscriptions. Do not compare or add those measures.
+
+## Site checks
+
+Run `node scripts/build.mjs` then `node scripts/verify.mjs` with a current Node.js release. Both use built-in modules only. The output in `dist` is static. The verifier tests links, anchors, store identifiers, QR asset digests, social artwork, font and icon paths, and clean referral URLs. Scan the two QR codes after changing their destinations and update the digest checks.
+
+The website uses local Newsreader and DM Sans fonts, Phosphor icons and their included licences. App Store and Google Play badges link to their respective listings. The six tour images are Every Read simulator captures with fictional data. The homepage uses a real Android screenshot. The illustrated covers and book club scene are decorative.
+
+The homepage, guides and support page all point to the product domain. A small address cleanup script removes the incoming source tag from the original shared link while preserving other source values and page anchors. No analytics SDK or third-party font service is used.

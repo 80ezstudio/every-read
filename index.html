@@ -6,24 +6,30 @@
   <meta name="google-site-verification" content="Zzb3ky7TeV4G44QqcS3FZFf69tjF3yTjyKA4xF2Xr3A">
   <title>Every Read — Private book tracker and reading journal</title>
   <meta name="description" content="Remember why a book mattered. Track your reading and save private notes and quotes with Every Read, a free-to-start reading journal for Android and iPhone.">
-  <meta name="theme-color" content="#f5efe4">
+  <meta name="theme-color" content="#04252a">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://everyread.80ezstudio.com/">
   <link rel="icon" href="every-read-icon.webp" type="image/webp">
   <link rel="apple-touch-icon" href="every-read-icon.webp">
-  <link rel="stylesheet" href="home.css?v=20261003-1">
+  <link rel="preload" href="media/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="type.css">
+  <script defer src="home.js"></script>
+  <link rel="stylesheet" href="home.css">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Every Read">
-  <meta property="og:title" content="Every Read — Remember more from every book">
+  <meta property="og:title" content="Every Read — Your private reading journal">
   <meta property="og:description" content="Keep your place and save the thoughts that make a book stay with you. A private reading journal for Android and iPhone, free to start.">
   <meta property="og:url" content="https://everyread.80ezstudio.com/">
-  <meta property="og:image" content="https://everyread.80ezstudio.com/app-home.webp">
-  <meta property="og:image:alt" content="Every Read — remember more from every book">
+  <meta property="og:image" content="https://everyread.80ezstudio.com/media/every-read.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Every Read — Your private reading journal">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Every Read — Remember more from every book">
+  <meta name="twitter:title" content="Every Read — Your private reading journal">
   <meta name="twitter:description" content="Keep your place and save the thoughts that make a book stay with you. A private reading journal for Android and iPhone, free to start.">
-  <meta name="twitter:image" content="https://everyread.80ezstudio.com/app-home.webp">
+  <meta name="twitter:image" content="https://everyread.80ezstudio.com/media/every-read.jpg">
 
   <script type="application/ld+json">
   {
@@ -52,349 +58,205 @@
   }
   </script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="#top" aria-label="Every Read home">
-        <img src="every-read-icon.webp" alt="" width="42" height="42">
-        <span>Every Read</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#features">Features</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#pro">Pro</a>
-        <a href="#resources">Resources</a>
-        <a href="#support">Support</a>
-      </nav>
-      <a class="button button-small" href="#download">Get the app</a>
-    </div>
-  </header>
-
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
   <main id="main">
-    <section class="hero" id="top">
-      <div class="shell hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Your private reading journal</p>
-          <h1>Remember more from every book.</h1>
-          <p class="hero-intro">Keep your place. Save a thought or favourite quote beside its book. Return to what mattered, whenever you want.</p>
-          <div class="hero-actions" id="download">
-            <a class="button store-button app-store-button" href="https://apps.apple.com/app/id6804274073" aria-label="Download Every Read on the App Store">
-              <span><small>Download on the</small>App Store</span>
-            </a>
-            <a class="button button-primary store-button" href="https://play.google.com/store/apps/details?id=com.eightyezstudio.mybookshelf&amp;referrer=utm_source%3Deveryread_site%26utm_medium%3Dwebsite%26utm_campaign%3Dofficial_homepage%26utm_content%3Dhero" aria-label="Get Every Read on Google Play">
-              <span class="play-mark" aria-hidden="true">▶</span>
-              <span><small>Get it on</small>Google Play</span>
-            </a>
-            <a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
+    <div class="night">
+      <picture class="scene">
+        <source media="(max-width:700px)" srcset="media/mobile.webp">
+        <img src="media/midnight.webp" alt="" width="1487" height="1058" fetchpriority="high">
+      </picture>
+      <header class="mast">
+        <a class="brand" href="#top"><img src="media/mark.webp" width="38" height="44" alt="">Every Read</a>
+        <nav id="contents" aria-label="Main navigation">
+          <a href="#app-tour">App tour</a><a href="#pro">Pro</a><a href="#book-clubs">Book clubs</a><a href="#support">Help</a>
+        </nav>
+        <a class="pill top-link" href="#download" data-download>Get the app <i class="ico down"></i></a>
+        <button class="menu" aria-expanded="false" aria-controls="contents" aria-label="Menu" hidden><i class="ico"></i></button>
+      </header>
+      <section class="hero" aria-labelledby="headline">
+        <h1 id="headline">Some books<br><em>stay with you.</em></h1>
+        <p class="intro">A private journal for your books, favourite quotes and the thoughts you want to keep.</p>
+        <div class="actions">
+          <a class="pill start" href="#download" data-download>Get Every Read free</a>
+          <div class="badges phone-stores">
+            <a href="https://apps.apple.com/app/id6804274073"><img class="apple" src="media/app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
+            <a href="https://play.google.com/store/apps/details?id=com.eightyezstudio.mybookshelf&amp;referrer=utm_source%3Deveryread_site%26utm_medium%3Dwebsite%26utm_campaign%3Dofficial_homepage%26utm_content%3Dhero"><img class="google" src="media/google-play.png" alt="Get it on Google Play" width="646" height="250"></a>
           </div>
-          <ul class="quiet-facts" aria-label="App details">
-            <li>Free to start</li>
-            <li>Android &amp; iPhone</li>
-            <li>No account needed to start</li>
-          </ul>
-          <p class="hero-next-step">Try it free. Save one thought from today’s reading.</p>
+          <a class="explore" href="#app-tour"><i class="ico play"></i>Explore the app</a>
         </div>
+        <p class="smallprint">iPhone and Android <span>·</span> No account needed to start</p>
+        <div class="bookcase">
+          <div class="phone main-phone">
+            <img class="glass" width="880" height="1760" alt="" src="media/bezel.webp">
+            <img class="screen" width="860" height="1720" alt="The Every Read Android home screen showing a current book, reading progress and bookshelves" src="media/home.webp" fetchpriority="high">
+          </div>
+        </div>
+      </section>
+    </div>
 
-        <div class="hero-visual">
-          <span class="orbit orbit-one" aria-hidden="true"></span>
-          <span class="orbit orbit-two" aria-hidden="true"></span>
-          <div class="phone hero-phone" role="img" aria-label="Illustration of the Every Read app showing a current book, progress, and personal bookshelf">
-            <div class="phone-camera" aria-hidden="true"></div>
-            <div class="app-screen" aria-hidden="true">
-              <div class="app-status"><span>9:41</span><span>● ◒ ▰</span></div>
-              <div class="app-heading"><div><small>MY READING</small><strong>Home</strong></div><span class="app-menu">≡</span></div>
-              <div class="current-read-card">
-                <div class="current-page"><span>p. <strong>192</strong> / 300</span><span class="progress-edit">✎</span></div>
-                <div class="current-progress-row">
-                  <div class="app-progress"><span></span><i></i></div>
-                  <strong>64%</strong>
-                </div>
-                <div class="current-read-body">
-                  <span class="sample-cover cover-coral"></span>
-                  <div class="current-book-copy"><strong>The Quiet Chapter</strong><small>Started Jul 24, 2026</small><small class="note-count">▤&nbsp; 2 notes</small></div>
-                  <span class="note-action">▤</span>
-                </div>
-              </div>
-              <div class="app-stats"><div><strong>3</strong><small>Reading</small></div><div><strong>14</strong><small>Want to read</small></div><div><strong>8</strong><small>Finished</small></div><div><strong>1</strong><small>Paused</small></div></div>
-              <div class="app-shelf-title"><strong>Want to read</strong><span>View all →</span></div>
-              <div class="app-books"><span class="sample-cover cover-gold"></span><span class="sample-cover cover-teal"></span><span class="sample-cover cover-ink"></span><span class="sample-cover cover-paper"></span></div>
-              <div class="app-nav"><span>⌂</span><span>▥</span><span>✦</span><span>♙</span></div>
-            </div>
-          </div>
-          <div class="floating-card float-progress"><strong>Progress at a glance</strong><span>Pick up where you left off</span></div>
-          <div class="floating-card float-note"><span aria-hidden="true">✦</span><strong>Private notes</strong></div>
+    <section id="app-tour" class="tour shell section" aria-labelledby="tour-heading">
+      <span id="features"></span><span id="how-it-works"></span>
+      <header>
+        <p class="kicker">App tour</p>
+        <h2 id="tour-heading">A reader’s <em>companion.</em></h2>
+      </header>
+      <div class="tour-view">
+        <div class="phone tour-phone">
+          <img class="glass" width="880" height="1760" alt="" src="media/bezel.webp" loading="lazy">
+          <img class="screen" id="tour-image" width="850" height="1847" alt="Three finished books in My Library on iPhone" src="media/library.webp" loading="lazy">
         </div>
+        <div class="arrows" hidden>
+          <button aria-label="Previous app screen" data-step="-1"><i class="ico left"></i></button>
+          <span id="counter" aria-live="polite" aria-atomic="true">1 of 6</span>
+          <button aria-label="Next app screen" data-step="1"><i class="ico right"></i></button>
+        </div>
+      </div>
+      <div class="chapter-list">
+        <details name="chapter" open data-screen="library" data-alt="Three finished books in My Library on iPhone">
+          <summary>Build your library</summary>
+          <p>Scan an ISBN, search for a title or add a book by hand. Save your page and keep the books you’ve finished alongside the ones you want to read next.</p>
+        </details>
+        <details name="chapter" data-screen="private-notes" data-alt="A private note saved on the book details screen">
+          <summary>Keep a favourite line</summary>
+          <p>Record a quote, add a page number and jot down why it mattered. Your private notes stay separate from book discussions.</p>
+        </details>
+        <details name="chapter" data-screen="pro-insights" data-alt="The monthly reading report for a sample reader in Every Read Pro">
+          <summary>See your reading habits <small>Pro</small></summary>
+          <p>This week’s overview is free. With Pro, look back at previous weeks or choose a monthly or yearly view to see when you made progress.</p>
+        </details>
+        <details name="chapter" data-screen="pro-tastes" data-alt="Tastes showing a sample reader’s highest-rated authors, tags and formats">
+          <summary>Discover your tastes <small>Pro</small></summary>
+          <p>Which author gets your highest ratings? Explore the patterns in your own books, from favourite writers to the formats you enjoy.</p>
+        </details>
+        <details name="chapter" data-screen="pro-yearbook" data-alt="A sample Reading Yearbook with books finished, favourites and ratings">
+          <summary>Open your Yearbook <small>Pro</small></summary>
+          <p>Rediscover your year in books. Revisit the covers, favourites and ratings that made it yours. Your Yearbook is private.</p>
+        </details>
+        <details name="chapter" data-screen="pro-page-partners" data-alt="A Page Partners invitation to read a book together">
+          <summary>Read together <small>Pro</small></summary>
+          <p>Invite a friend or up to five friends to a Page Partners read. Share the odd thought as you go, then compare notes when you finish. Adult eligibility checks apply.</p>
+        </details>
+        <a class="text-link" href="#download" data-download>Get the free app <i class="ico right"></i></a>
       </div>
     </section>
 
-    <section class="principle-strip" aria-label="Every Read principles">
-      <div class="shell principle-grid">
-        <div><span>01</span><strong>Private by default</strong><p>Your notes and reading record are yours.</p></div>
-        <div><span>02</span><strong>Made for memory</strong><p>Keep the details that make a book stay with you.</p></div>
-        <div><span>03</span><strong>Calm, not crowded</strong><p>No public performance required.</p></div>
-      </div>
-    </section>
-
-    <section class="section features" id="features">
+    <section id="pro" class="plans section">
       <div class="shell">
-        <div class="section-heading">
-          <p class="eyebrow">Everything in its place</p>
-          <h2>Keep the book. Keep what it meant.</h2>
-          <p>Your books, progress, private notes and quotes are free. Build a record you can return to at your own pace.</p>
+        <div class="plans-heading">
+          <p class="kicker">Free &amp; Pro</p>
+          <h2>Your journal <em>starts free.</em></h2>
         </div>
-
-        <div class="feature-grid">
-          <article class="feature-card feature-large warm">
-            <span class="feature-icon" aria-hidden="true">▥</span>
-            <p class="card-label">Your library</p>
-            <h3>See your reading life at a glance.</h3>
-            <p>Organise what you’re reading, what you’ve finished, and what you want to pick up next.</p>
-            <div class="mini-shelf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="plan-cols">
+          <article>
+            <h3>Every Read</h3>
+            <p>Start on your phone without an account.</p>
+            <ul>
+              <li>Bookshelves, progress and ratings</li>
+              <li>Private notes and quotes</li>
+              <li>This week’s reading overview</li>
+              <li>Reading reminders and up to two active goals</li>
+            </ul>
+            <a class="text-link" href="#download" data-download>Download for free <i class="ico right"></i></a>
           </article>
-
-          <article class="feature-card teal">
-            <span class="feature-icon" aria-hidden="true">↗</span>
-            <p class="card-label">Progress</p>
-            <h3>Make every page count.</h3>
-            <p>Update your page, see how far you have come, and celebrate every finish.</p>
-            <div class="ring" aria-hidden="true"><span>72%</span></div>
-          </article>
-
-          <article class="feature-card ink">
-            <span class="feature-icon" aria-hidden="true">“</span>
-            <p class="card-label">Private notes and quotes</p>
-            <h3>Remember why a book mattered.</h3>
-            <p>Save a thought, a favourite line or a question beside its book and page. Come back to it whenever you want.</p>
-          </article>
-
-          <article class="feature-card discovery-card">
-            <span class="feature-icon" aria-hidden="true">✦</span>
-            <p class="card-label">Recommendations</p>
-            <h3>Find what comes next.</h3>
-            <p>Browse recommendations and keep promising titles close until you’re ready to read them.</p>
-            <div class="recommendation-row" aria-hidden="true">
-              <div><span class="sample-cover cover-gold"></span><small>The Golden Hour</small></div>
-              <div><span class="sample-cover cover-teal"></span><small>A Long Way Home</small></div>
-              <div><span class="sample-cover cover-coral"></span><small>The Quiet Chapter</small></div>
-            </div>
-          </article>
-
-          <article class="feature-card feature-wide paper">
-            <div>
-              <span class="feature-icon" aria-hidden="true">◎</span>
-              <p class="card-label">Reading goals</p>
-              <h3>Choose a pace that feels like yours.</h3>
-              <p>Set goals, follow your progress, and build momentum without turning reading into a chore.</p>
-            </div>
-            <div class="goal-calendar" aria-hidden="true">
-              <span class="filled"></span><span></span><span class="filled"></span><span class="filled"></span><span></span><span class="filled"></span><span class="today"></span>
-            </div>
+          <article>
+            <h3>Every Read <em>Pro</em></h3>
+            <p>Optional subscription for eligible adults.</p>
+            <ul>
+              <li>Reading Yearbook, Tastes and past reports</li>
+              <li>Unlimited active goals</li>
+              <li>Premium themes and the full badge gallery</li>
+              <li>Page Partners and Community</li>
+            </ul>
+            <a class="text-link" href="#app-tour" data-yearbook>See the Yearbook <i class="ico right"></i></a>
           </article>
         </div>
+        <p class="eligibility">Pro requires an eligible, verified account (18+). On iPhone, Community and Page Partners also require iOS 26 or later and Apple’s age-range check. Check your local price and renewal terms in the app. Themed avatar collections are separate purchases.</p>
       </div>
     </section>
 
-    <section class="section journey" id="how-it-works">
+    <section class="club section shell" id="book-clubs" aria-labelledby="club-heading">
+      <img loading="lazy" width="1250" height="937" src="media/book-club.webp" alt="Three friends discussing their books by lamplight">
+      <div>
+        <p class="kicker">For book clubs</p>
+        <h2 id="club-heading">A question <em>to take along.</em></h2>
+        <p>Take one of our free prompts to your next meeting.</p>
+        <div class="prompt">
+          <blockquote aria-live="polite">Which early detail mattered later?</blockquote>
+          <button class="text-link" id="another" hidden>Another question <i class="ico right"></i></button>
+        </div>
+        <a class="text-link" href="/book-club-questions">All 20 questions <i class="ico right"></i></a>
+        <a class="text-link" href="https://80ezstudio.com/bookmarks">Printable bookmarks <i class="ico out"></i></a>
+      </div>
+    </section>
+
+    <section id="support" class="help section">
       <div class="shell">
-        <div class="section-heading journey-heading">
-          <p class="eyebrow">Start in moments</p>
-          <h2>From first book to lasting memory.</h2>
-          <p>Start with the book you’re reading now. Keep your place and save one thought before you close it.</p>
-        </div>
-
-        <div class="journey-grid">
-          <article class="journey-step">
-            <div class="step-copy"><span>01</span><h3>Add your book</h3><p>Search for a title and place it on the shelf that matches your reading life.</p></div>
-            <div class="journey-preview search-preview" aria-label="Illustration of searching for a book in Every Read">
-              <div class="preview-label">SEARCH BOOKS</div>
-              <div class="preview-search"><span>⌕</span><strong>Search by title, author or ISBN</strong></div>
-              <div class="preview-result"><span class="sample-cover cover-gold"></span><div><strong>The Golden Hour</strong><small>A thoughtful new read</small></div><span>＋</span></div>
-              <div class="preview-result muted-result"><span class="sample-cover cover-teal"></span><div><strong>A Long Way Home</strong><small>Save for later</small></div><span>＋</span></div>
-            </div>
-          </article>
-          <article class="journey-step journey-reverse">
-            <div class="step-copy"><span>02</span><h3>Keep your place</h3><p>Update your page and see your progress without turning reading into admin.</p></div>
-            <div class="journey-preview progress-preview" aria-label="Illustration of updating reading progress in Every Read">
-              <div class="preview-label">CURRENT READ</div>
-              <div class="preview-book"><span class="sample-cover cover-coral"></span><div><strong>The Quiet Chapter</strong><small>Currently reading</small></div></div>
-              <div class="preview-progress-meta"><span>Page 192 of 300</span><strong>64%</strong></div>
-              <div class="preview-progress"><span></span></div>
-              <div class="preview-button">Update progress</div>
-            </div>
-          </article>
-          <article class="journey-step">
-            <div class="step-copy"><span>03</span><h3>Save one thought</h3><p>What surprised you? Which line stayed with you? Save a private note, a quote, or both, connected to the book and page.</p></div>
-            <div class="journey-preview note-preview" aria-label="Illustration of saving a private reading note in Every Read">
-              <div class="preview-label">PRIVATE NOTE · PAGE 192</div>
-              <span class="large-quote">“</span>
-              <p>I liked the reminder that a small kindness can change someone’s whole day.</p>
-              <div class="note-options"><span>Note</span><span>Quote</span><span>Quote &amp; note</span></div>
-              <div class="preview-button">Save privately</div>
-            </div>
-          </article>
+        <header>
+          <p class="kicker">Help</p>
+          <h2>Before you <em>begin.</em></h2>
+          <a href="/help" class="text-link">Visit the help centre <i class="ico right"></i></a>
+        </header>
+        <div class="questions">
+          <details><summary>Can I use Every Read without signing up?</summary><p>Yes. Start a local library on your phone. Sign in if you want to back up or sync supported data. If you use only a local profile, keep a backup before changing phones or removing the app.</p></details>
+          <details><summary>Can anyone else see my notes?</summary><p>Private notes and quotes aren’t posted to Community. You decide what to contribute to a shared discussion. Read our <a href="https://80ezstudio.github.io/EveryRead/privacy-policy.html">privacy policy</a> for details.</p></details>
+          <details><summary>Which phones can I use?</summary><p>Every Read is available on iPhone with iOS 18 or later and on compatible Android phones through Google Play. On iPhone, Community and Page Partners require iOS 26 or later and Apple’s age-range check.</p></details>
+          <details><summary>How do subscriptions work?</summary><p>Pro is an optional, automatically renewing subscription. Your store shows the price and terms before you confirm. You can manage or cancel it through the App Store or Google Play. Tracking books and keeping private notes remain free.</p></details>
+          <details><summary>How can I get in touch?</summary><p>Email <a href="mailto:support@80ezstudio.com">support@80ezstudio.com</a> for help. For book club or business enquiries, write to <a href="mailto:everyread@80ezstudio.com">everyread@80ezstudio.com</a>.</p></details>
         </div>
       </div>
     </section>
 
-    <section class="section privacy-section">
-      <div class="shell privacy-grid">
-        <div class="privacy-art" role="img" aria-label="Illustration of a private reading note that only its writer can see">
-          <div class="private-note-sheet" aria-hidden="true">
-            <div class="private-note-label"><span>●</span> PRIVATE NOTE · PAGE 192</div>
-            <span class="private-quote">“</span>
-            <p>I liked the reminder that a small kindness can change someone’s whole day.</p>
-            <div class="private-note-options"><span>Note</span><span>Quote</span><span>Quote &amp; note</span></div>
-            <div class="private-note-footer"><span>⌾</span> Only you can see this</div>
-          </div>
-          <div class="privacy-promise" aria-hidden="true"><span>✓</span><div><strong>Yours by default</strong><small>No audience. No pressure.</small></div></div>
-        </div>
-        <div class="privacy-copy">
-          <p class="eyebrow">A personal space</p>
-          <h2>A reading journal of your own.</h2>
-          <p>Keep the ideas, questions and favourite lines you want to remember. Enjoy your own pace, with a personal space for your reading.</p>
-          <ul class="check-list">
-            <li>Private notes stay personal</li>
-            <li>Start without an account</li>
-            <li>Community features are optional</li>
-          </ul>
-          <a class="text-link" href="https://80ezstudio.github.io/EveryRead/privacy-policy.html">Read the privacy policy <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section pro-section" id="pro">
-      <div class="shell pro-panel">
-        <div class="pro-showcase">
-          <div class="pro-heading">
-            <p class="eyebrow light">Optional Every Read Pro</p>
-            <h2>Choose what adds to your reading.</h2>
-            <p>Add unlimited active reading goals, premium themes and badges. Page Partners and Community are there when you want to read with others.</p>
-            <a class="button button-light" href="#download">Explore Pro in the app</a>
-          </div>
-          <div class="community-stage" role="img" aria-label="Illustration of the Every Read Community Activity screen with reader updates and Page Partners">
-            <div class="community-mock" aria-hidden="true">
-              <div class="community-header"><strong>Community</strong><span>≡</span></div>
-              <div class="community-tabs"><strong>Activity</strong><span>Friends</span><span>Following</span><span>Page Partners</span></div>
-              <div class="activity-card">
-                <span class="reader-avatar avatar-coral">M</span>
-                <div class="activity-copy"><div><strong>Maya Reads</strong><small>2 hours ago</small></div><span>finished</span><div class="activity-book"><span class="sample-cover cover-gold"></span><div><strong>The Golden Hour</strong><small>Elena Marlow</small></div></div></div>
-              </div>
-              <div class="activity-card">
-                <span class="reader-avatar avatar-teal">J</span>
-                <div class="activity-copy"><div><strong>Jamie</strong><small>yesterday</small></div><span>started reading</span><div class="activity-book"><span class="sample-cover cover-teal"></span><div><strong>A Long Way Home</strong><small>Rowan Ellis</small></div></div></div>
-              </div>
-            </div>
-            <div class="partners-peek" aria-hidden="true">
-              <div><span class="partner-icon">◎</span><strong>Page Partners</strong></div>
-              <p>Read together, share thoughts, and discuss as you go.</p>
-              <div class="partner-readers"><span class="reader-avatar avatar-coral">M</span><span class="reader-avatar avatar-teal">J</span><span class="reader-avatar avatar-gold">A</span><strong>3 reading together</strong></div>
-            </div>
-          </div>
-        </div>
-        <div class="pro-grid">
-          <article><span class="pro-icon">↗</span><h3>Keep every goal</h3><p>Create as many active reading goals as you need and keep every target together.</p></article>
-          <article><span class="pro-icon">✦</span><h3>Make it yours</h3><p>Unlock premium themes and the complete badge collection to personalise and celebrate your reading.</p></article>
-          <article><span class="pro-icon">◎</span><h3>Read together</h3><p>Use Page Partners one-to-one or with up to five friends to share thoughts, discuss the book, and chat as you go.</p></article>
-          <article><span class="pro-icon">●</span><h3>Find your reading people</h3><p>Follow readers, add friends, see what they’re reading, and control what appears on your reader profile.</p></article>
-        </div>
-        <div class="pro-eligibility">
-          <h3>Before you subscribe</h3>
-          <p>Pro requires an eligible adult account (18+) and verification. On iPhone, Community and Page Partners also require iOS 26 or later and Apple’s age-range check. Check the features available to you and your local subscription price in the app.</p>
-        </div>
-        <div class="pro-cta">
-          <p><strong>Keep your reading journal for free.</strong><br>You can track books and progress, save private notes and quotes, and return to them without a Pro subscription.</p>
-          <a class="text-link pro-link" href="#download">Get Every Read for Android or iPhone <span aria-hidden="true">↑</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section resource-section" id="resources">
-      <div class="shell">
-        <div class="section-heading">
-          <p class="eyebrow">Free reading resources</p>
-          <h2>Useful tools for a calmer reading life.</h2>
-          <p>Practical guides for remembering books, keeping a reading journal, resetting your TBR, and making book-club conversations more meaningful.</p>
-        </div>
-        <div class="resource-card-grid">
-          <a class="resource-card" href="remember-what-you-read.html"><span>Reading memory</span><h3>Remember more of what you read</h3><p>Simple ways to hold on to the ideas, moments, and lines that mattered.</p><strong>Read the guide →</strong></a>
-          <a class="resource-card" href="reading-journal-template.html"><span>Free template</span><h3>Start a reading journal</h3><p>A lightweight template you can use without turning reading into homework.</p><strong>Use the template →</strong></a>
-          <a class="resource-card" href="tbr-reset.html"><span>Calm reset</span><h3>Make your TBR feel possible again</h3><p>Reduce the pressure and choose a smaller, more inviting next-read list.</p><strong>Reset your TBR →</strong></a>
-          <a class="resource-card" href="book-club-questions.html"><span>Book clubs</span><h3>Ask better book-club questions</h3><p>Conversation prompts that go beyond “did you like it?”</p><strong>Browse questions →</strong></a>
-        </div>
-        <div class="resource-more">
-          <a href="https://80ezstudio.com/bookmarks">Free printable bookmarks and book recommendation cards</a>
-          <a href="book-tracker.html">Book tracker guide</a>
-          <a href="reading-journal.html">Reading journal guide</a>
-          <a href="tbr-tracker.html">TBR tracker guide</a>
-          <a href="help.html">Every Read help</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section questions" id="support">
-      <div class="shell question-grid">
-        <div class="section-heading question-heading">
-          <p class="eyebrow">Good to know</p>
-          <h2>A few questions, answered.</h2>
-        </div>
-        <div class="faq-list">
-          <details open>
-            <summary>Is Every Read free?</summary>
-            <p>Yes. Tracking books and progress, saving private notes and quotes, and returning to them are free. Pro is an optional subscription for unlimited active goals, premium themes, badges, Page Partners and Community. See the <a href="#pro">current Pro benefits and eligibility</a> above; plans and local prices are shown in the app.</p>
-          </details>
-          <details>
-            <summary>Can other people see my notes?</summary>
-            <p>Your private notes and quotes are for you. Community features are separate and optional.</p>
-          </details>
-          <details>
-            <summary>Do I need an account?</summary>
-            <p>No. You can start tracking books and saving private notes with a local profile. Pro and Community require an eligible adult account and verification.</p>
-          </details>
-          <details>
-            <summary>Which devices are supported?</summary>
-            <p>Every Read is available for Android through <a href="https://play.google.com/store/apps/details?id=com.eightyezstudio.mybookshelf">Google Play</a> and for iPhone through the <a href="https://apps.apple.com/app/id6804274073">App Store</a>. Private reading features work on iOS 18 or later. On iPhone, Community and Page Partners require iOS 26 or later, Pro, a verified adult account and Apple’s age-range check.</p>
-          </details>
-          <details>
-            <summary>Where can I get help?</summary>
-            <p>Email <a href="mailto:support@80EZstudio.com">support@80EZstudio.com</a>, or use the support and account links below.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="final-cta">
-      <div class="shell final-cta-inner">
-        <div><p class="eyebrow">Start your reading journal for free</p><h2>Save one thought from today’s reading.</h2></div>
-        <div class="store-links" aria-label="Download Every Read">
-          <a class="button store-button app-store-button" href="https://apps.apple.com/app/id6804274073" aria-label="Download Every Read on the App Store">
-            <span><small>Download on the</small>App Store</span>
+    <section id="download" class="downloads section" aria-label="Get Every Read">
+      <div class="store-content">
+        <img src="media/mark.webp" alt="" class="download-mark" width="55" height="64" loading="lazy">
+        <h2>Get Every Read <em>free.</em></h2>
+        <p class="scan-hint">Scan with your phone’s camera or choose your app store.</p>
+        <p class="tap-hint">Choose your app store to start your journal.</p>
+        <div class="stores">
+          <a href="https://apps.apple.com/app/id6804274073" aria-label="Download Every Read for iPhone on the App Store">
+            <span>iPhone</span><img class="qr" width="444" height="444" src="media/ios-qr.png" alt="QR code for the App Store">
+            <img class="apple" src="media/app-store.svg" alt="Download on the App Store" width="120" height="40">
           </a>
-          <a class="button button-primary store-button" href="https://play.google.com/store/apps/details?id=com.eightyezstudio.mybookshelf&amp;referrer=utm_source%3Deveryread_site%26utm_medium%3Dwebsite%26utm_campaign%3Dofficial_homepage%26utm_content%3Dfooter" aria-label="Get Every Read on Google Play">
-            <span class="play-mark" aria-hidden="true">▶</span><span><small>Get it on</small>Google Play</span>
+          <a href="https://play.google.com/store/apps/details?id=com.eightyezstudio.mybookshelf&amp;referrer=utm_source%3Deveryread_site%26utm_medium%3Dwebsite%26utm_campaign%3Dofficial_homepage%26utm_content%3Dfooter" aria-label="Get Every Read for Android on Google Play">
+            <span>Android</span><img class="qr" width="540" height="540" src="media/android-qr.png" alt="QR code for Google Play">
+            <img class="google" src="media/google-play.png" alt="Get it on Google Play" width="646" height="250">
           </a>
         </div>
+        <p class="note">No account needed to start. Optional in-app purchases.</p>
       </div>
     </section>
   </main>
-
   <footer>
-    <div class="shell footer-inner">
-      <a class="brand footer-brand" href="#top" aria-label="Every Read home">
-        <img src="every-read-icon.webp" alt="" width="42" height="42"><span>Every Read</span>
-      </a>
-      <p>A calmer home for every book you read.</p>
-      <div class="footer-links" aria-label="Support and legal links">
-        <a href="mailto:support@80EZstudio.com">Support</a>
-        <a href="https://80ezstudio.github.io/EveryRead/privacy-policy.html">Privacy</a>
-        <a href="https://80ezstudio.github.io/EveryRead/terms-and-conditions.html">Terms</a>
-        <a href="https://80ezstudio.github.io/EveryRead/credits.html">Credits</a>
-        <a href="https://80ezstudio.github.io/EveryRead/delete-account/">Delete account</a>
+    <div class="shell">
+      <div class="foot-main">
+        <div>
+          <a class="brand" href="#top"><img src="media/mark.webp" alt="" width="34" height="40">Every Read</a>
+          <p>A reading journal by <a href="https://80ezstudio.com/">80EZ Studio</a>.</p>
+        </div>
+        <div id="resources">
+          <h3>Reading guides</h3>
+          <a href="/book-tracker">Book tracking</a><a href="/reading-journal">Reading journals</a><a href="/tbr-tracker">Your reading list</a><a href="/tbr-reset">Reset your list</a>
+        </div>
+        <div>
+          <h3>Free resources</h3>
+          <a href="/reading-journal-template">Journal template</a><a href="/remember-what-you-read">Reading memory</a><a href="/book-club-questions">Book club questions</a><a href="https://80ezstudio.com/bookmarks">Printable bookmarks</a>
+        </div>
+        <div>
+          <h3>Support</h3>
+          <a href="/help">Help centre</a><a href="mailto:support@80ezstudio.com">Email support</a>
+          <a href="https://80ezstudio.github.io/EveryRead/delete-account/">Delete account</a>
+          <a href="#top">Back to top</a>
+        </div>
       </div>
-      <p class="copyright">© 2026 80EZ Studio LTD</p>
-      <p class="copyright">Registered office: 167-169 Great Portland Street, 5th Floor, London, W1W 5PF, United Kingdom.</p>
+      <div class="legal">
+        <p>© 2026 80EZ Studio LTD · Registered in England and Wales · 17378613<br>167–169 Great Portland Street, 5th Floor, London, W1W 5PF, United Kingdom</p>
+        <div><a href="https://80ezstudio.github.io/EveryRead/privacy-policy.html">Privacy</a><a href="https://80ezstudio.github.io/EveryRead/terms-and-conditions.html">Terms</a><a href="https://80ezstudio.github.io/EveryRead/credits.html">Credits</a></div>
+      </div>
     </div>
   </footer>
+  <dialog id="chooser" aria-label="Download Every Read">
+    <form method="dialog"><button aria-label="Close downloads" autofocus><i class="ico close"></i></button></form>
+  </dialog>
 </body>
 </html>
