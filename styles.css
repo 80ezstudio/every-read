@@ -143,11 +143,11 @@ details[open] > summary::after { transform: rotate(180deg); }
   .article-body p, .article-body ol, .article-body ul { margin-top: 6pt; }
 }
 
-/* On phones, put the store links first and omit the camera instructions. */
-.downloads .code, .downloads .scan { display: none; }
-@media screen and (min-width: 701px) {
-  .downloads .scan { display: block; }
-  .downloads .badges { gap: 3rem; }
-  .downloads .badges a { display: flex; align-items: center; flex-direction: column; gap: 20px; }
-  .downloads .badges .code { width: 180px; height: 180px; display: block; border-radius: 6px; image-rendering: pixelated; }
+/* The codes stay centred and still while a reader scans either store. */
+@media screen {
+  .downloads .scan { text-wrap: balance; margin-bottom: 1.2rem; }
+  .downloads .badges { gap: clamp(.55rem, 4vw, 3rem); }
+  .downloads .badges a { display: flex; align-items: center; flex-direction: column; gap: clamp(.85rem, 3vw, 1.25rem); }
+  .downloads .badges a:hover { transform: none; }
+  .downloads .badges .code { width: clamp(100px, 34vw, 180px); height: auto; border-radius: 6px; image-rendering: pixelated; }
 }

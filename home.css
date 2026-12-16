@@ -66,12 +66,11 @@ h1 em{font-weight:470;letter-spacing:-.012em;color:var(--gold)}
 .phone-stores{display:none}
 @media (prefers-reduced-motion:no-preference) {
   html{scroll-behavior:smooth}
-  .main-phone{animation:rise .95s cubic-bezier(.17,.83,.24,1) both}
-  h1 em{animation:gold 1.4s ease-out both}
-  .scene{animation:unfold 1.35s cubic-bezier(.24,.68,.25,1) both;transform-origin:center bottom}
-  @keyframes rise{from{transform:translateY(8%);opacity:.3}to{transform:none;opacity:1}}
-  @keyframes gold{from{color:#e69f4d}to{color:var(--gold)}}
-  @keyframes unfold{from{transform:scale(1.05)}to{transform:none}}
+  h1 span,h1 em{display:inline-block;animation:typeset .95s cubic-bezier(.18,.76,.22,1) backwards}
+  h1 em{animation-delay:110ms}
+  .main-phone{animation:lift-in 1.32s cubic-bezier(.16,.8,.2,1) .08s backwards}
+  @keyframes lift-in{from{transform:translateY(10%);opacity:.35}}
+  @keyframes typeset{from{transform:translateY(.19em);opacity:.1}}
 }
 /* Reader tour */
 .shell{width:min(86%,1160px);margin-inline:auto}
@@ -87,12 +86,12 @@ h2 em,h3 em{color:var(--teal)}
 .tour>span{position:absolute;top:0}
 .tour header,.chapter-list{grid-column:2}
 .tour header{align-self:end;padding-top:14px}
-.tour-view{grid-row:1/3;grid-column:1;align-self:center;display:grid;justify-items:center}
+.tour-view{grid-row:1/3;grid-column:1;align-self:start;padding-top:18px;display:grid;justify-items:center}
 .tour-phone{width:clamp(260px,25vw,326px);filter:drop-shadow(0 22px 20px #36270921)}
 .arrows{display:flex;gap:20px;align-items:center;margin-top:28px}
 .arrows button{border:1px solid #95a6a0;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;transition:background .25s,color .25s}
 .arrows button:hover{background:var(--ink);color:white;border-color:var(--ink)}
-#counter{font-size:15px;font-variant-numeric:tabular-nums}
+#counter{width:4em;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
 .chapter-list{margin-top:26px}
 details{border-top:1px solid var(--rule)}
 details:last-of-type{border-bottom:1px solid var(--rule)}
@@ -118,8 +117,12 @@ details p{max-width:54ch;font-size:17px;line-height:1.6;margin:-4px 5% 23px 0;co
 .club,.help>.shell{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
 .club>img{width:100%;border-radius:4px;box-shadow:0 18px 44px #142e291a}
 .club h2{margin-bottom:18px;font-size:clamp(50px,4.6vw,78px)}
-.prompt{border-left:2px solid #cb933b;padding-left:24px;margin:28px 0 12px}
-blockquote{font-size:clamp(27px,2.25vw,36px);font-weight:460;font-style:italic;line-height:1.16;letter-spacing:-.02em;min-height:2.32em;text-wrap:pretty}
+.prompt{position:relative;padding-left:24px;margin:28px 0 12px}
+.prompt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:#cb933b;transform-origin:top}
+.passage{display:grid}
+.passage>*{grid-area:1/1;transform-origin:50% 0}
+.measure{visibility:hidden;user-select:none;pointer-events:none;font-family:var(--serif)}
+blockquote,.measure{font-size:clamp(27px,2.25vw,36px);font-weight:460;font-style:italic;line-height:1.16;letter-spacing:-.02em;min-height:2.32em;text-wrap:pretty}
 .club .text-link{margin-right:24px}
 .help{background:#f1e9d8}
 .help>.shell{grid-template-columns:35% 1fr;align-items:start}
@@ -132,8 +135,8 @@ blockquote{font-size:clamp(27px,2.25vw,36px);font-weight:460;font-style:italic;l
 .store-content h2 em{color:var(--gold)}
 .store-content>p{margin-top:12px;color:#d9e5e3}
 .stores{display:flex;justify-content:center;align-items:center;gap:clamp(36px,5vw,86px);margin:32px auto 20px}
-.stores a{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:18px;font-weight:600;gap:16px;transition:transform .2s}
-.stores a:hover,.badges a:hover{transform:translateY(-3px)}
+.stores a{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:18px;font-weight:600;gap:16px}
+.badges a:hover{transform:translateY(-3px)}
 .badges a{transition:transform .2s}
 .qr{width:180px;image-rendering:pixelated;border-radius:6px;background:white}
 .apple,.google{height:var(--badge,50px);width:auto;max-width:none}
@@ -218,15 +221,14 @@ footer{background:var(--deep);color:#d1e0db;font-size:15px}
   .section{padding-block:58px}
   .kicker{font-size:12px;margin-bottom:16px}
   h2,.club h2{font-size:clamp(44px,11vw,62px)}
-  .tour{display:flex;flex-direction:column;text-align:center;gap:0}
+  .tour{display:flex;flex-direction:column;text-align:center;gap:0;padding-top:42px}
   .tour header{padding:0;align-self:center}
-  .tour-view{margin:25px auto 0}
-  .tour-phone{width:clamp(172px,min(55vw,26svh),252px)}
+  .tour-view{margin:22px auto 0;padding-top:0}
+  .tour-phone{width:clamp(166px,min(55vw,24svh),252px)}
   .arrows{margin-top:18px;gap:26px}
   .chapter-list{width:100%;margin:22px 0 0;text-align:left}
   .tour.ready .chapter-list{text-align:center}
   .tour.ready details{border:none}
-  .tour.ready details:not([open]){display:none}
   .tour.ready summary{cursor:default;justify-content:center;font-size:26px;padding:0 0 15px}
   .tour.ready summary::after{display:none}
   .tour.ready details p{margin:0 auto;max-width:400px;font-size:16px}
@@ -272,7 +274,106 @@ footer{background:var(--deep);color:#d1e0db;font-size:15px}
   dialog .download-mark{margin-bottom:10px;width:26px}
   dialog .stores{margin:16px auto 8px}
   dialog .store-content>p{margin-top:8px}
+  dialog .store-content .note{margin-top:18px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+/* Two hinged paper wings, the lighthouse and the glints live in front of the
+   cover illustration. The text, phone and all tap targets are separate. */
+.sky{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip;contain:strict}
+.sky>*{position:absolute;top:0;left:0;opacity:0}
+.flight,.firefly,.dust,.glint,.lantern,.moonlight{transform-origin:0 0}
+.folio{position:absolute;transform:translate(-50%,-50%);perspective:155px;width:clamp(46px,5.35vw,110px);aspect-ratio:100/78}
+.folio svg{position:absolute;inset:0;width:100%}
+.leaf{position:absolute;width:50%;height:100%;left:0;transform-origin:right center}
+.leaf+.leaf{left:50%;transform-origin:left center}
+.leaf::before{content:"";position:absolute;inset:0;background:url(media/leaf.svg) center/100% 100% no-repeat}
+.leaf+.leaf::before{transform:scaleX(-1)}
+.firefly::before,.glint::before,.dust::before{content:"";display:block;background:#ffedb7;position:absolute;inset:-.5em;clip-path:polygon(50% 0,57% 34%,66% 43%,100% 50%,66% 57%,57% 66%,50% 100%,43% 66%,34% 57%,0 50%,34% 43%,43% 34%)}
+.firefly,.glint{font-size:clamp(18px,2.2vw,42px)}
+.glint{font-size:clamp(12px,1.8vw,34px)}
+.firefly::after,.glint::after,.lantern::before,.moonlight::before{content:"";position:absolute;inset:-1.5em;background:radial-gradient(circle,#fff0b5cf 0%,#ffb62950 20%,#f9a32a1c 42%,transparent 70%)}
+.lantern{font-size:clamp(28px,3.2vw,72px)}
+.lantern::after{content:"";position:absolute;inset:-.13em;border-radius:50%;background:#fff6c2;box-shadow:0 0 .2em .09em #ffca51}
+.moonlight{font-size:clamp(50px,7.5vw,200px)}
+.moonlight::before{background:radial-gradient(circle,#ffc65a42,#e9a44313 30%,transparent 68%)}
+.dust{font-size:clamp(8px,1vw,20px)}
+.motion-control{position:absolute;right:clamp(12px,2.3vw,48px);bottom:clamp(12px,1.8vw,36px);height:44px;width:44px;border-radius:50%;background:#041c22bd;display:grid;place-items:center;color:var(--cream);border:1px solid #fff3ca80;transition:color .25s,background-color .25s}
+.motion-control:hover{color:#ffdb83;background:#041c22}
+.motion-control svg{width:21px;height:21px}
+.motion-control .resume,.motion-control.paused .hold{display:none}
+.motion-control.paused .resume{display:block}
+@media(max-width:700px){
+  .folio{width:clamp(31px,9.2vw,49px);perspective:94px}
+}
+@media(prefers-reduced-motion:reduce){.sky,.motion-control{display:none}}
+/* The screenshots slide behind fixed, rounded glass. */
+.tour-phone{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.tour-display{
+  position:absolute;left:6.09%;top:2.31%;width:87.82%;aspect-ratio:850/1847;
+  isolation:isolate;overflow:hidden;border-radius:16% / 7.7%;background:#071d26;
+  clip-path:inset(0 round 16% / 7.7%);
+}
+.tour-display .screen{inset:0;width:100%;border-radius:0;pointer-events:none}
+.tour-display .turning{z-index:1;box-shadow:-3px 0 18px #02141c61}
+.tour-display .retry{position:absolute;inset:0;z-index:2;background:var(--night);color:var(--cream);padding:14%;font-size:16px;text-decoration:underline;text-underline-offset:.2em}
+.tour-display .retry:focus-visible{outline-offset:-12px;outline-color:var(--gold)}
+.tour.ready{overflow-anchor:none}
+@media(min-width:701px) and (prefers-reduced-motion:no-preference){
+  .tour.ready summary{transition:color .22s}
+  .tour.ready summary::after{transition:transform .36s cubic-bezier(.38,.04,.22,1)}
+  .tour.ready details[open] summary::after{transform:rotate(180deg)}
+  @supports selector(details::details-content) {
+    .tour.ready details::details-content{
+      display:grid;grid-template-rows:0fr;opacity:0;
+      transition:grid-template-rows .42s cubic-bezier(.38,.04,.22,1),opacity .16s,content-visibility .42s;
+      transition-behavior:allow-discrete;
+    }
+    .tour.ready details[open]::details-content{grid-template-rows:1fr;opacity:1;transition-delay:0s,.12s,0s}
+    .tour.ready details p{min-height:0;overflow:hidden;margin-block:0}
+    .tour.ready details p::after{content:"";display:block;height:19px}
+  }
+}
+/* Size the caption row to the longest chapter to keep the controls stationary. */
+@media(max-width:700px){
+  .tour.ready .chapter-list{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+  .tour.ready .chapter-list details{grid-area:1/1;width:100%;transition:opacity .23s .12s,visibility .23s .12s}
+  .tour.ready .chapter-list details:not([open]){display:block;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .13s,visibility .13s}
+  .tour.ready details::details-content{content-visibility:visible}
+}
+
+/* A club bookmark settles on the page and the rule draws down the margin. */
+@media(prefers-reduced-motion:no-preference){
+  .club>img.arrived{animation:place-print 1.05s cubic-bezier(.18,.7,.18,1) backwards}
+  .prompt.arrived::before{animation:margin-rule .85s cubic-bezier(.22,.72,.25,1) .12s backwards}
+  .plan-cols .arrived li::before{animation:place-tab .68s cubic-bezier(.16,.7,.23,1) backwards}
+  .plan-cols li:nth-child(2)::before{animation-delay:85ms}
+  .plan-cols li:nth-child(3)::before{animation-delay:170ms}
+  .plan-cols li:nth-child(4)::before{animation-delay:255ms}
+  @keyframes place-print{from{opacity:.45;transform:translateY(22px) rotate(-1.6deg)}}
+  @keyframes margin-rule{from{transform:scaleY(0)}}
+  @keyframes place-tab{from{opacity:0;transform:translateY(-12px) rotate(-16deg)}}
+  @supports selector(details::details-content){
+    .questions details::details-content{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .38s cubic-bezier(.32,.02,.2,1),opacity .22s,content-visibility .38s;transition-behavior:allow-discrete}
+    .questions details[open]::details-content{grid-template-rows:1fr;opacity:1}
+    .questions details p{min-height:0;overflow:hidden;margin-block:0}
+    .questions details p::after{content:"";display:block;height:22px}
+    .questions summary::after{transition:transform .33s}
+    .questions details[open] summary::after{transform:rotate(180deg)}
+  }
+}
+/* Leave room for both codes, both badges and the close button when rotated. */
+@media(max-height:545px) and (min-width:535px) {
+  dialog{max-height:96dvh;padding:20px 28px 16px 14px;--badge:clamp(35px,9dvh,42px)}
+  dialog .store-content{display:grid;grid-template-columns:34% 1fr;column-gap:12px;align-items:center;max-width:none}
+  dialog .download-mark{display:none}
+  dialog h2{font-size:clamp(29px,4.5vw,38px);grid-column:1;align-self:end}
+  dialog .store-content .scan-hint{grid-column:1;align-self:start;font-size:15px;line-height:1.35}
+  dialog .stores{grid-area:1/2/3/3;margin:0;gap:12px;align-self:center}
+  dialog .stores a{gap:9px;font-size:15px}
+  dialog .qr{width:clamp(104px,min(21vw,39dvh),166px)}
+  dialog .store-content .note{grid-column:1/-1;margin:12px 0 0;max-width:none;font-size:13px}
+  dialog form{top:0;right:0}
 }

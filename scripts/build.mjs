@@ -14,7 +14,7 @@ const pages = [
   'book-club-questions.html', 'help.html',
 ];
 const assets = [
-  'home.css', 'home.js', 'type.css', 'clean-url.js', 'styles.css', 'every-read-icon.webp', 'app-home.webp',
+  'home.css', 'home.js', 'night.js', 'type.css', 'clean-url.js', 'styles.css', 'every-read-icon.webp', 'app-home.webp',
   'app-details.webp', 'app-notes.webp', 'app-goals.webp', '_headers', '_redirects',
 ];
 // A previously loaded script or stylesheet can stay in a browser for hours.

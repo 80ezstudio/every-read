@@ -54,3 +54,11 @@ Run `node scripts/build.mjs` then `node scripts/verify.mjs` with a current Node.
 The website uses local Newsreader and DM Sans fonts, Phosphor icons and their included licences. App Store and Google Play badges link to their respective listings. The six tour images are Every Read simulator captures with fictional data. The homepage uses a real Android screenshot. The illustrated covers and book club scene are decorative.
 
 The homepage, guides and support page all point to the product domain. A small address cleanup script removes the incoming source tag from the original shared link while preserving other source values and page anchors. No analytics SDK or third-party font service is used.
+
+## Homepage motion
+
+The gold butterfly has two hinged paper wings. The light follows the dotted arcs in the cover art. The narrow layout uses a shorter flight above the heading. If the artwork or its crop changes, update the scene coordinates in `night.js`. Motion uses browser animations with no rendering library or third-party scripts.
+
+The sky pauses off screen, in a background tab and while the store window is open. Its play button respects a manual pause. With reduced motion enabled the sky is static, the button is hidden and the app tour switches screens immediately. Check these behaviours alongside the six tour screens, rapid next and previous actions, the book club prompts and both QR codes in portrait and landscape before releasing changes.
+
+The club photograph is an AI-assisted mock-up based on the studio's printable *Book club notes* bookmark. The printable link leads to the original artwork.
