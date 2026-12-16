@@ -1,4 +1,5 @@
 import { cp, copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -16,6 +17,14 @@ const assets = [
   'home.css', 'home.js', 'type.css', 'clean-url.js', 'styles.css', 'every-read-icon.webp', 'app-home.webp',
   'app-details.webp', 'app-notes.webp', 'app-goals.webp', '_headers', '_redirects',
 ];
+// A previously loaded script or stylesheet can stay in a browser for hours.
+// Change the asset URL when the content changes, including in guide pages.
+const revisions = new Map();
+for (const asset of assets.filter(file => /\.(?:js|css)$/.test(file))) {
+  const bytes = await readFile(path.join(root, asset));
+  revisions.set(asset, createHash('sha256').update(bytes).digest('hex').slice(0,12));
+}
+
 // Apple generated the public provider token in App Store Connect. Campaigns
 // use separate names so each source can be evaluated without another SDK.
 const resourceCampaigns = [
@@ -35,7 +44,10 @@ function normaliseUrls(text) {
     text = text.replaceAll(`href="${file}"`, `href="${url}"`);
     text = text.replaceAll(`href="${file}#`, `href="${url}#`);
   }
-  return text.replace('</head>', '<script src="/clean-url.js"></script>\n</head>');
+  text = text.replace('</head>', '<script src="/clean-url.js"></script>\n</head>');
+  return text.replace(/(src|href)="(\/?)([\w-]+\.(?:js|css))"/g,
+    (match, attr, prefix, asset) => revisions.has(asset)
+      ? `${attr}="${prefix}${asset}?v=${revisions.get(asset)}"` : match);
 }
 
 // Provide the same direct, untagged QR destinations on reading guides.
@@ -45,7 +57,6 @@ function addGuideCodes(html) {
     section.replace('<div class="badges">', '<p class="scan">Scan with your phone or choose your app store.</p><div class="badges">')
       .replace('<img src="media/app-store.svg"', '<img class="code" src="media/ios-qr.png" width="444" height="444" loading="lazy" alt="iPhone QR code"><img src="media/app-store.svg"')
       .replace('<img class="google"', '<img class="code" src="media/android-qr.png" width="540" height="540" loading="lazy" alt="Android QR code"><img class="google"'));
-
 }
 
 await mkdir(output, { recursive: true });

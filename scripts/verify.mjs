@@ -14,9 +14,13 @@ for (const file of pages) {
 }
 let localLinks = 0, stores = 0;
 for (const [path, text] of html) {
-  assert(text.includes('src="/clean-url.js"'), path + ' does not clean referral tags');
+  assert(text.includes('src="/clean-url.js?v='), path + ' does not clean referral tags');
   if (path !== '/404') {
     for (const code of ['ios-qr.png', 'android-qr.png']) assert(text.includes(code), path + ' missing ' + code);
+  }
+  for (const [, asset, revision] of text.matchAll(/(?:src|href)="\/?([\w-]+\.(?:css|js))(?:\?v=([a-f0-9]+))?"/g)) {
+    const bytes = await readFile(new URL(asset, root));
+    assert.equal(revision, createHash('sha256').update(bytes).digest('hex').slice(0, 12), path + ' ' + asset);
   }
   const ids = Array.from(text.matchAll(/\sid="([^"]+)"/g), match => match[1]);
   assert.equal(ids.length, new Set(ids).size, path + ' duplicate ID');
