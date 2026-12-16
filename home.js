@@ -47,20 +47,6 @@ if (chooser.showModal) {
   });
 }
 
-// A narrow desktop window can look like a phone. Keep a way to scan from it.
-all('.qr-toggle').forEach((toggle, i) => {
-  const options = toggle.closest('.store-content');
-  const codes = options.querySelectorAll('.qr');
-  codes.forEach((code, k) => { code.id = 'qr-' + i + '-' + k; });
-  toggle.setAttribute('aria-controls', [...codes].map(code => code.id).join(' '));
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => {
-    const expanded = options.classList.toggle('show-codes');
-    toggle.setAttribute('aria-expanded', String(expanded));
-    toggle.textContent = expanded ? 'Hide QR codes' : 'Show QR codes';
-  });
-});
-
 const chapters = all('.chapter-list details');
 const tour = select('.tour');
 const screen = select('#tour-image');
