@@ -55,6 +55,8 @@ The website uses local Newsreader and DM Sans fonts, Phosphor icons and their in
 
 The homepage, guides and support page all point to the product domain. A small address cleanup script removes the incoming source tag from the original shared link while preserving other source values and page anchors. No analytics SDK or third-party font service is used.
 
+The public copyright notice and counter-notice process is also available at `/copyright`, linked from the homepage footer. This legal page intentionally has no download badges or QR codes. It identifies catalogue/cover providers and explains direct cover-request privacy without adding a provider subtitle to the app's Discover screen. The separately maintained legal-pages repository continues to provide Terms, Privacy and Credits.
+
 ## Homepage motion
 
 The gold butterfly has two hinged paper wings. The light follows the dotted arcs in the cover art. The narrow layout uses a shorter flight above the heading. If the artwork or its crop changes, update the scene coordinates in `night.js`. Motion uses browser animations with no rendering library or third-party scripts.

@@ -11,7 +11,7 @@ const googlePlay = 'https://play.google.com/store/apps/details?id=com.eightyezst
 const pages = [
   'index.html', 'book-tracker.html', 'reading-journal.html', 'tbr-tracker.html',
   'remember-what-you-read.html', 'tbr-reset.html', 'reading-journal-template.html',
-  'book-club-questions.html', 'help.html',
+  'book-club-questions.html', 'help.html', 'copyright.html',
 ];
 const assets = [
   'home.css', 'home.js', 'night.js', 'type.css', 'clean-url.js', 'styles.css', 'every-read-icon.webp', 'app-home.webp',
@@ -72,7 +72,7 @@ for (const file of pages) {
   }
   const links = [...html.matchAll(/<a\b[^>]+\bhref="([^"]+)"/g)].map(match => match[1]);
   const hasPlayLink = links.some(link => link === googlePlay || link.startsWith(`${googlePlay}&amp;referrer=`));
-  if (!links.includes(appStore) || !hasPlayLink) {
+  if (file !== 'copyright.html' && (!links.includes(appStore) || !hasPlayLink)) {
     throw new Error(`Missing an Every Read store download link: ${file}`);
   }
   await writeFile(path.join(output, file), html);

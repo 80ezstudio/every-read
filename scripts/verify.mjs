@@ -15,7 +15,7 @@ for (const file of pages) {
 let localLinks = 0, stores = 0;
 for (const [path, text] of html) {
   assert(text.includes('src="/clean-url.js?v='), path + ' does not clean referral tags');
-  if (path !== '/404') {
+  if (path !== '/404' && path !== '/copyright') {
     for (const code of ['ios-qr.png', 'android-qr.png']) assert(text.includes(code), path + ' missing ' + code);
   }
   for (const [, asset, revision] of text.matchAll(/(?:src|href)="\/?([\w-]+\.(?:css|js))(?:\?v=([a-f0-9]+))?"/g)) {
@@ -42,7 +42,7 @@ for (const [path, text] of html) {
       if (url.hash) assert(html.get(url.pathname).includes('id="' + url.hash.slice(1) + '"'), url.href);
     } else await access(new URL(url.pathname.slice(1),root));
   }
-  assert.equal(storeLinks.size,2,path);
+  assert.equal(storeLinks.size,path === '/copyright' ? 0 : 2,path);
   for (const [,name] of text.matchAll(/data-screen="([^"]+)"/g)) await access(new URL('media/' + name + '.webp',root));
   for (const [,schema] of text.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(schema);
 }
